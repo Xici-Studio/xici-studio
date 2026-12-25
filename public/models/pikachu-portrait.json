@@ -1,0 +1,15 @@
+{
+  "slug": "pikachu-portrait",
+  "source": "Pikachu-van-gogh-240x300mm.3mf",
+  "model": "/models/pikachu-portrait.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    5.2
+  ],
+  "sourceTriangles": 7489108,
+  "previewTriangles": 887744,
+  "bytes": 5285916,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

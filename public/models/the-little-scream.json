@@ -1,0 +1,15 @@
+{
+  "slug": "the-little-scream",
+  "source": "Pikachu-The-Scream-240x300.3mf",
+  "model": "/models/the-little-scream.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    3.04
+  ],
+  "sourceTriangles": 6991210,
+  "previewTriangles": 990948,
+  "bytes": 4644612,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

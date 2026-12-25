@@ -1,0 +1,15 @@
+{
+  "slug": "a-little-kitchen-chaos",
+  "source": "Psyduck-Kitchen-240x300.3mf",
+  "model": "/models/a-little-kitchen-chaos.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.88
+  ],
+  "sourceTriangles": 9580562,
+  "previewTriangles": 1606638,
+  "bytes": 7103164,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.venv/
+.env*
+!.env.example
+test-results/
+playwright-report/
+.preview/
+.private/
+*.3mf
+*.stl
+*.tsbuildinfo
+.DS_Store

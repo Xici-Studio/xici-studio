@@ -1,0 +1,96 @@
+export type Work = {
+  slug: string;
+  title: string;
+  subject: string;
+  collection: string;
+  description: string;
+  image: string;
+  photo: {
+    width: number;
+    height: number;
+    // Display-only crop [x, y, width, height], in source pixels, at 4:5.
+    crop: [number, number, number, number];
+  };
+  alt: string;
+  sizes: string[];
+};
+
+// Edit this catalog to add works. Images and models share the work's slug.
+export const works: Work[] = [
+  {
+    slug: "pikachu-portrait",
+    title: "Pikachu with Grey Felt Hat",
+    subject: "Inspired by Vincent van Gogh",
+    collection: "Pokémon",
+    description: [
+      "Originally illustrated for the 2023 Pokémon × Van Gogh Museum collaboration, Pikachu takes on the role of the Dutch master in a charming tribute to his iconic Self-Portrait with Grey Felt Hat.",
+      "Recreated layer by layer through 3D printing, the swirling blues and golden yellows take on a tactile dimension, bringing Van Gogh’s expressive brushstrokes to life.",
+    ].join("\n\n"),
+    image: "/images/pikachu-portrait.jpg",
+    photo: { width: 1312, height: 1760, crop: [106, 214, 1096, 1370] },
+    alt: "Black-framed relief print of Pikachu in a grey hat against a textured blue background",
+    sizes: ["240 × 300 mm", "176 × 220 mm"],
+  },
+  {
+    slug: "eevee-portrait",
+    title: "Eevee with Straw Hat",
+    subject: "Inspired by Vincent van Gogh",
+    collection: "Pokémon",
+    description: [
+      "Part of the 2023 Pokémon × Van Gogh Museum collaboration, this portrait reimagines Van Gogh’s Self-Portrait with a Straw Hat with the ever-curious Eevee.",
+      "A sunlit straw hat, soft golden fur, and sweeping shades of blue come together in a textured 3D print that captures the warmth and quiet charm of the original illustration.",
+    ].join("\n\n"),
+    image: "/images/eevee-portrait.jpg",
+    photo: { width: 1312, height: 1760, crop: [116, 145, 1080, 1350] },
+    alt: "Black-framed relief print of Eevee wearing a straw hat against swirling blue strokes",
+    sizes: ["240 × 300 mm", "176 × 220 mm"],
+  },
+  {
+    slug: "the-little-scream",
+    title: "The Pikachu Scream",
+    subject: "Inspired by Edvard Munch",
+    collection: "Pokémon",
+    description: [
+      "What could possibly have startled Pikachu?",
+      "A playful reinterpretation of Edvard Munch’s iconic The Scream, this piece places Pikachu beneath a fiery orange sky, surrounded by swirling waters and dramatic lines. Recreated in layered 3D texture, it turns a masterpiece of existential angst into an adorably relatable moment of panic.",
+    ].join("\n\n"),
+    image: "/images/the-little-scream.jpg",
+    photo: { width: 1312, height: 1760, crop: [66, 128, 1140, 1425] },
+    alt: "Framed relief of a surprised Pikachu on a bridge beneath an orange sky, inspired by The Scream",
+    sizes: ["240 × 300 mm", "176 × 220 mm"],
+  },
+  {
+    slug: "a-little-kitchen-chaos",
+    title: "I Think I Can Still Save This.",
+    subject: "Psyduck Adventures · In the Kitchen",
+    collection: "Pokémon",
+    description: [
+      "The pasta is airborne. The stove is on fire. Charmander has found the fire extinguisher.",
+      "But with enough confidence, there’s nothing a Psyduck can’t handle.",
+      "Probably.",
+    ].join("\n\n"),
+    image: "/images/a-little-kitchen-chaos.jpg",
+    photo: { width: 1312, height: 1760, crop: [25, 54, 1280, 1600] },
+    alt: "Framed relief illustration of chef Psyduck in a chaotic kitchen with Pikachu and Charmander",
+    sizes: ["240 × 300 mm", "176 × 220 mm"],
+  },
+  {
+    slug: "a-snow-day",
+    title: "Just Five More Minutes.",
+    subject: "Psyduck Adventures · At the Onsen",
+    collection: "Pokémon",
+    description: [
+      "Snow-covered rooftops, freshly steamed buns, and a perfectly warm bath surrounded by friends.",
+      "For once, there’s nothing to figure out, nothing to worry about, and absolutely no reason to get out.",
+      "Maybe five more minutes. Or fifty.",
+    ].join("\n\n"),
+    image: "/images/a-snow-day.jpg",
+    photo: { width: 1320, height: 1760, crop: [60, 109, 1200, 1500] },
+    alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
+    sizes: ["240 × 300 mm"],
+  },
+];
+
+export function getWork(slug: string) {
+  return works.find((work) => work.slug === slug);
+}

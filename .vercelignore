@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.venv/
+.preview/
+.private/
+**/*.3mf
+**/*.stl
+.git/
+.env*
+test-results/
+playwright-report/
+tests/
+scripts/
+*.tsbuildinfo
+.DS_Store

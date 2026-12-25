@@ -1,0 +1,15 @@
+{
+  "slug": "a-snow-day",
+  "source": "Pokemon-Snowy-Onsen-240*300.3mf",
+  "model": "/models/a-snow-day.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.88
+  ],
+  "sourceTriangles": 14578366,
+  "previewTriangles": 1645982,
+  "bytes": 7854436,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}
