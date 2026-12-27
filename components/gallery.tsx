@@ -96,7 +96,7 @@ export function Gallery() {
           <div className="gallery-note">
             <CubeIcon />
             <h3>
-              There’s more
+              There’s more{" "}
               <br />
               to the surface.
             </h3>

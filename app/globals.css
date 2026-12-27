@@ -621,6 +621,9 @@ svg {
   line-height: 1.9;
   margin-top: 28px;
 }
+.product-description p {
+  white-space: pre-line;
+}
 .product-description p + p {
   margin-top: 18px;
 }

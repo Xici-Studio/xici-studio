@@ -91,12 +91,12 @@ export const works: Work[] = [
   },
   {
     slug: "psyduck-office",
-    title: "Psyduck Office",
+    title: "But It Worked On My Machine…",
     subject: "Psyduck Adventures · At the Office",
     collection: "Pokémon",
     description: [
-      "The monitors are full of code. One screen has other ideas: 500 Internal Server Error.",
-      "Psyduck and Slowpoke share a late-night office with sleeping coworkers, scattered snacks, and a problem that might have to wait until morning. A black-framed, layered relief of a very familiar kind of workday.",
+      "It’s 3 AM. Production is down.\nSlowpoke found the bug.\nPsyduck ran git blame.\nApparently, it was Psyduck. 🫠",
+      "At least the rubber duck is listening.",
     ].join("\n\n"),
     image: "/images/psyduck-office.jpg",
     photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },

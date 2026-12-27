@@ -1,6 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 import { works } from "../lib/works";
 
+test("gallery note keeps the space across its line break", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator(".gallery-note h3").textContent()).toBe("There’s more to the surface.");
+});
+
+test("office copy preserves the supplied title and line breaks", async ({ page }) => {
+  await page.goto("/works/psyduck-office");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("But It Worked On My Machine…");
+  const paragraphs = page.locator(".product-description p");
+  await expect(paragraphs).toHaveCount(2);
+  expect(await paragraphs.first().innerText()).toBe("It’s 3 AM. Production is down.\nSlowpoke found the bug.\nPsyduck ran git blame.\nApparently, it was Psyduck. 🫠");
+  await expect(paragraphs.last()).toHaveText("At least the rubber duck is listening.");
+  await expect(paragraphs.first()).toHaveCSS("white-space", "pre-line");
+});
+
 async function imageDifference(page: Page, first: Buffer, second: Buffer) {
   return page.evaluate(async ([a, b]) => {
     async function pixels(base64: string) {
