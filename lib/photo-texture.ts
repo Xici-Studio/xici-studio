@@ -8,6 +8,10 @@ type PhotoRegistration = {
 };
 
 const registrations: Record<string, PhotoRegistration> = {
+  "psyduck-office": {
+    size: [955, 1280],
+    corners: [[214, 262], [740, 262], [740, 916], [214, 916]],
+  },
   "pikachu-portrait": {
     size: [1752, 2336],
     corners: [[405, 490], [1356, 490], [1356, 1654], [405, 1654]],

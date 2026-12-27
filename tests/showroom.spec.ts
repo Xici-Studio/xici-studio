@@ -31,16 +31,17 @@ test("visitors can filter, change layout, open a print, and meet Xici", async ({
     if (request.url().endsWith(".glb")) models.push(request.url());
   });
   await page.goto("/");
-  await expect(page.locator(".work-card")).toHaveCount(5);
+  await expect(page.locator(".work-card")).toHaveCount(works.length);
   await page
     .getByRole("button", { name: "Pokémon", exact: true })
     .click();
-  await expect(page.locator(".work-card")).toHaveCount(5);
-  await expect(page.locator(".work-collection")).toHaveText(Array(5).fill("Pokémon"));
+  const pokemonWorks = works.filter((work) => work.collection === "Pokémon");
+  await expect(page.locator(".work-card")).toHaveCount(pokemonWorks.length);
+  await expect(page.locator(".work-collection")).toHaveText(pokemonWorks.map((work) => work.collection));
   await page.getByRole("button", { name: "List view" }).click();
   await expect(page.locator(".gallery-list")).toBeVisible();
   await page.getByRole("button", { name: "All works", exact: true }).click();
-  await expect(page.locator(".work-card")).toHaveCount(5);
+  await expect(page.locator(".work-card")).toHaveCount(works.length);
   await page
     .getByRole("link", { name: "View Pikachu with Grey Felt Hat", exact: true })
     .click();

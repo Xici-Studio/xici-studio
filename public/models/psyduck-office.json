@@ -1,0 +1,15 @@
+{
+  "slug": "psyduck-office",
+  "source": "psyduck-office.3mf",
+  "model": "/models/psyduck-office.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.72
+  ],
+  "sourceTriangles": 10071876,
+  "previewTriangles": 1547992,
+  "bytes": 6921948,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

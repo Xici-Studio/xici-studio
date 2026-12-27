@@ -12,11 +12,17 @@ const io = new NodeIO()
 const manifests = (await readdir("public/models")).filter((name) =>
   name.endsWith(".json"),
 );
-assert.equal(
-  manifests.length,
-  5,
-  "All five photographed works must have models",
+const catalog = await readFile("lib/works.ts", "utf8");
+const slugs = [...catalog.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+assert(slugs.length > 0, "Catalog must contain works");
+assert.equal(new Set(slugs).size, slugs.length, "Catalog slugs must be unique");
+assert.deepEqual(
+  manifests.map((name) => name.slice(0, -5)).sort(),
+  [...slugs].sort(),
+  "Every photographed work must have exactly one model manifest",
 );
+const models = (await readdir("public/models")).filter((name) => name.endsWith(".glb"));
+assert.deepEqual(models.sort(), slugs.map((slug) => `${slug}.glb`).sort());
 for (const filename of manifests) {
   const manifest = JSON.parse(
     await readFile(`public/models/${filename}`, "utf8"),

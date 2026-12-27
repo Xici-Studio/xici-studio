@@ -89,6 +89,20 @@ export const works: Work[] = [
     alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
     sizes: ["240 × 300 mm"],
   },
+  {
+    slug: "psyduck-office",
+    title: "Psyduck Office",
+    subject: "Psyduck Adventures · At the Office",
+    collection: "Pokémon",
+    description: [
+      "The monitors are full of code. One screen has other ideas: 500 Internal Server Error.",
+      "Psyduck and Slowpoke share a late-night office with sleeping coworkers, scattered snacks, and a problem that might have to wait until morning. A black-framed, layered relief of a very familiar kind of workday.",
+    ].join("\n\n"),
+    image: "/images/psyduck-office.jpg",
+    photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
+    alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
+    sizes: ["240 × 300 mm"],
+  },
 ];
 
 export function getWork(slug: string) {
