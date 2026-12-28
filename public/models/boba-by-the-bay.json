@@ -1,0 +1,15 @@
+{
+  "slug": "boba-by-the-bay",
+  "source": "boba-by-the-bay.3mf",
+  "model": "/models/boba-by-the-bay.glb",
+  "dimensionsMm": [
+    127,
+    177.8,
+    2.8
+  ],
+  "sourceTriangles": 16571018,
+  "previewTriangles": 1085506,
+  "bytes": 6264884,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

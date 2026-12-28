@@ -16,6 +16,31 @@ test("office copy preserves the supplied title and line breaks", async ({ page }
   await expect(paragraphs.first()).toHaveCSS("white-space", "pre-line");
 });
 
+for (const layout of ["grid", "list"] as const) {
+  test(`Pet Portraits is a peer collection in ${layout} view`, async ({ page }) => {
+    await page.goto("/");
+    if (layout === "list") {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.getByRole("button", { name: "List view", exact: true }).click();
+    }
+    const pets = page.getByRole("button", { name: "Pet Portraits", exact: true });
+    await expect(pets).toBeVisible();
+    await pets.click();
+    await expect(pets).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".work-card")).toHaveCount(1);
+    await expect(page.locator(".work-collection")).toHaveText("Pet Portraits");
+    await page.getByRole("link", { name: "View Boba by the Bay", exact: true }).click();
+    await expect(page.locator("h1")).toHaveText("Boba by the Bay");
+    await expect(page.locator(".product-description")).toHaveText("A little gift I made for a friend, featuring Boba against the iconic Golden Gate Bridge. This piece turns a favorite memory into a one-of-a-kind keepsake.");
+    await expect(page.locator(".specifications")).toContainText("5 × 7″");
+    await expect(page.locator(".product-photo img")).toBeVisible();
+    await page.goto("/");
+    await page.getByRole("button", { name: "Pokémon", exact: true }).click();
+    await expect(page.locator(".work-card")).toHaveCount(works.filter((work) => work.collection === "Pokémon").length);
+    await expect(page.getByRole("link", { name: "View Boba by the Bay", exact: true })).toHaveCount(0);
+  });
+}
+
 async function imageDifference(page: Page, first: Buffer, second: Buffer) {
   return page.evaluate(async ([a, b]) => {
     async function pixels(base64: string) {

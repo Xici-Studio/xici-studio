@@ -103,6 +103,17 @@ export const works: Work[] = [
     alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
     sizes: ["240 × 300 mm"],
   },
+  {
+    slug: "boba-by-the-bay",
+    title: "Boba by the Bay",
+    subject: "Boba · Golden Gate Bridge",
+    collection: "Pet Portraits",
+    description: "A little gift I made for a friend, featuring Boba against the iconic Golden Gate Bridge. This piece turns a favorite memory into a one-of-a-kind keepsake.",
+    image: "/images/boba-by-the-bay.jpg",
+    photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
+    alt: "Black-framed portrait of Boba wearing a blue harness, with the Golden Gate Bridge and yellow flowers behind him",
+    sizes: ["5 × 7″"],
+  },
 ];
 
 export function getWork(slug: string) {
