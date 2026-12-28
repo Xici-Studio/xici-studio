@@ -55,7 +55,9 @@ test("all print sizes use inches without changing available dimensions", async (
   for (const work of works) {
     await page.goto(`/works/${work.slug}`);
     const sizes = page.locator(".specifications > div").filter({ has: page.getByText("Print sizes", { exact: true }) }).locator("dd span");
-    await expect(sizes).toHaveText(expected[work.slug]);
+    await expect(sizes).toHaveText(expected[work.slug].map((size) =>
+      work.collection === "Pokémon" ? `${size} — $${size === large ? 40 : 25}` : size,
+    ));
     expect(work.sizes).toEqual(expected[work.slug]);
   }
 });

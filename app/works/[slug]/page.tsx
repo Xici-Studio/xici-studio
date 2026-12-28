@@ -84,7 +84,10 @@ export default async function WorkPage({
               <dt>Print sizes</dt>
               <dd>
                 {work.sizes.map((size) => (
-                  <span key={size}>{size}</span>
+                  <span key={size}>
+                    {size}
+                    {work.pricesUsd?.[size] !== undefined && ` — $${work.pricesUsd[size]}`}
+                  </span>
                 ))}
               </dd>
             </div>

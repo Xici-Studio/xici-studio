@@ -13,6 +13,8 @@ export type Work = {
   };
   alt: string;
   sizes: string[];
+  // Display-only prices in USD, keyed by an available print size.
+  pricesUsd?: Partial<Record<string, number>>;
 };
 
 // Edit this catalog to add works. Images and models share the work's slug.
@@ -30,6 +32,7 @@ export const works: Work[] = [
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Black-framed relief print of Pikachu in a grey hat against a textured blue background",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "eevee-portrait",
@@ -44,6 +47,7 @@ export const works: Work[] = [
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Black-framed relief print of Eevee wearing a straw hat against swirling blue strokes",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "the-little-scream",
@@ -58,6 +62,7 @@ export const works: Work[] = [
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief of a surprised Pikachu on a bridge beneath an orange sky, inspired by The Scream",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "a-little-kitchen-chaos",
@@ -73,6 +78,7 @@ export const works: Work[] = [
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief illustration of chef Psyduck in a chaotic kitchen with Pikachu and Charmander",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "a-snow-day",
@@ -88,6 +94,7 @@ export const works: Work[] = [
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
     sizes: ["9.45 × 11.81″"],
+    pricesUsd: { "9.45 × 11.81″": 40 },
   },
   {
     slug: "psyduck-office",
@@ -102,6 +109,7 @@ export const works: Work[] = [
     photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
     alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
     sizes: ["9.45 × 11.81″"],
+    pricesUsd: { "9.45 × 11.81″": 40 },
   },
   {
     slug: "boba-by-the-bay",
