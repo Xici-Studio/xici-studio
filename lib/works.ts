@@ -29,7 +29,7 @@ export const works: Work[] = [
     image: "/images/pikachu-portrait.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Black-framed relief print of Pikachu in a grey hat against a textured blue background",
-    sizes: ["240 × 300 mm", "176 × 220 mm"],
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
   },
   {
     slug: "eevee-portrait",
@@ -43,7 +43,7 @@ export const works: Work[] = [
     image: "/images/eevee-portrait.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Black-framed relief print of Eevee wearing a straw hat against swirling blue strokes",
-    sizes: ["240 × 300 mm", "176 × 220 mm"],
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
   },
   {
     slug: "the-little-scream",
@@ -57,7 +57,7 @@ export const works: Work[] = [
     image: "/images/the-little-scream.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief of a surprised Pikachu on a bridge beneath an orange sky, inspired by The Scream",
-    sizes: ["240 × 300 mm", "176 × 220 mm"],
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
   },
   {
     slug: "a-little-kitchen-chaos",
@@ -72,7 +72,7 @@ export const works: Work[] = [
     image: "/images/a-little-kitchen-chaos.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief illustration of chef Psyduck in a chaotic kitchen with Pikachu and Charmander",
-    sizes: ["240 × 300 mm", "176 × 220 mm"],
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
   },
   {
     slug: "a-snow-day",
@@ -87,7 +87,7 @@ export const works: Work[] = [
     image: "/images/a-snow-day.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
-    sizes: ["240 × 300 mm"],
+    sizes: ["9.45 × 11.81″"],
   },
   {
     slug: "psyduck-office",
@@ -101,7 +101,7 @@ export const works: Work[] = [
     image: "/images/psyduck-office.jpg",
     photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
     alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
-    sizes: ["240 × 300 mm"],
+    sizes: ["9.45 × 11.81″"],
   },
   {
     slug: "boba-by-the-bay",

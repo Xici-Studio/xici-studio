@@ -1,6 +1,26 @@
 import { expect, test, type Page } from "@playwright/test";
 import { works } from "../lib/works";
 
+test("all print sizes use inches without changing available dimensions", async ({ page }) => {
+  const large = "9.45 × 11.81″";
+  const small = "6.93 × 8.66″";
+  const expected: Record<string, string[]> = {
+    "pikachu-portrait": [large, small],
+    "eevee-portrait": [large, small],
+    "the-little-scream": [large, small],
+    "a-little-kitchen-chaos": [large, small],
+    "a-snow-day": [large],
+    "psyduck-office": [large],
+    "boba-by-the-bay": ["5 × 7″"],
+  };
+  for (const work of works) {
+    await page.goto(`/works/${work.slug}`);
+    const sizes = page.locator(".specifications > div").filter({ has: page.getByText("Print sizes", { exact: true }) }).locator("dd span");
+    await expect(sizes).toHaveText(expected[work.slug]);
+    expect(work.sizes).toEqual(expected[work.slug]);
+  }
+});
+
 test("gallery note keeps the space across its line break", async ({ page }) => {
   await page.goto("/");
   expect(await page.locator(".gallery-note h3").textContent()).toBe("There’s more to the surface.");
