@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { works } from "@/lib/works";
 import { CubeIcon, GridIcon, ListIcon } from "./icons";
@@ -11,7 +11,20 @@ const filters = ["All works", ...new Set(works.map((work) => work.collection))];
 export function Gallery() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All works");
   const [view, setView] = useState<"grid" | "list">("grid");
-  const visible = works.filter(
+  const [orderedWorks, setOrderedWorks] = useState(works);
+
+  useEffect(() => {
+    // Keep SSR and hydration identical, then shuffle once per gallery visit.
+    // Copy the catalog: product navigation and filter order must stay unchanged.
+    const shuffled = [...works];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setOrderedWorks(shuffled);
+  }, []);
+
+  const visible = orderedWorks.filter(
     (work) => filter === "All works" || work.collection === filter,
   );
   return (

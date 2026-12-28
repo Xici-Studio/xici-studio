@@ -1,6 +1,45 @@
 import { expect, test, type Page } from "@playwright/test";
 import { works } from "../lib/works";
 
+test("gallery shuffles fresh visits but stays stable while browsing", async ({ page }) => {
+  // Vercel serves this analytics endpoint only in deployment, not next start.
+  await page.route("**/_vercel/insights/script.js", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: "",
+  }));
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(`${message.text()} (${message.location().url})`);
+  });
+  await page.addInitScript(() => {
+    const random = new URL(location.href).searchParams.get("testRandom");
+    if (random !== null) Math.random = () => Number(random);
+  });
+  const links = page.locator(".work-card .work-image-link");
+  const order = () => links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
+  const urls = works.map((work) => `/works/${work.slug}`);
+  const shuffled = [...urls.slice(1), urls[0]];
+  await page.goto("/?testRandom=0");
+  await expect.poll(order).toEqual(shuffled);
+  await page.getByRole("button", { name: "List view", exact: true }).click();
+  expect(await order()).toEqual(shuffled);
+  await page.getByRole("button", { name: "Pokémon", exact: true }).click();
+  const pokemon = shuffled.filter((url) => works.find((work) => `/works/${work.slug}` === url)?.collection === "Pokémon");
+  await expect.poll(order).toEqual(pokemon);
+  await page.getByRole("button", { name: "Pet Portraits", exact: true }).click();
+  await expect.poll(order).toEqual(["/works/boba-by-the-bay"]);
+  await page.getByRole("button", { name: "All works", exact: true }).click();
+  await expect.poll(order).toEqual(shuffled);
+  await page.getByRole("button", { name: "Grid view", exact: true }).click();
+  expect(await order()).toEqual(shuffled);
+  await page.goto("/?testRandom=0.999999");
+  await expect.poll(order).toEqual(urls);
+  await page.getByRole("button", { name: "Pokémon", exact: true }).click();
+  await expect.poll(order).toEqual(works.filter((work) => work.collection === "Pokémon").map((work) => `/works/${work.slug}`));
+  expect(errors).toEqual([]);
+});
+
 test("all print sizes use inches without changing available dimensions", async ({ page }) => {
   const large = "9.45 × 11.81″";
   const small = "6.93 × 8.66″";
