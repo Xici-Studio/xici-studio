@@ -27,6 +27,7 @@ SOURCES = {
     "a-snow-day": "Pokemon-Snowy-Onsen-240*300.3mf",
     "psyduck-office": "psyduck-office.3mf",
     "boba-by-the-bay": "boba-by-the-bay.3mf",
+    "ghost-bakery": "ghost-bakery.3mf",
 }
 NS = {"c": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
 PROD = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}"

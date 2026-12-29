@@ -1,0 +1,15 @@
+{
+  "slug": "ghost-bakery",
+  "source": "ghost-bakery.3mf",
+  "model": "/models/ghost-bakery.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.64
+  ],
+  "sourceTriangles": 10596264,
+  "previewTriangles": 1717990,
+  "bytes": 7896344,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

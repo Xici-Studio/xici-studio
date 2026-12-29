@@ -7,11 +7,8 @@ for (const width of [1440, 390]) {
     for (const work of works.filter((work) => work.collection === "Pokémon")) {
       await page.goto(`/works/${work.slug}`);
       const row = page.locator(".specifications > div").filter({ has: page.getByText("Print sizes", { exact: true }) });
-      const expected = work.sizes.map((size) => {
-        if (size === "9.45 × 11.81″") return `${size} — $40`;
-        expect(size).toBe("6.93 × 8.66″");
-        return `${size} — $25`;
-      });
+      expect(work.sizes).toEqual(["9.45 × 11.81″", "6.93 × 8.66″"]);
+      const expected = ["9.45 × 11.81″ — $40", "6.93 × 8.66″ — $25"];
       await expect(row.locator("dd span")).toHaveText(expected);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }

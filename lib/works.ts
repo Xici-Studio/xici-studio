@@ -8,6 +8,7 @@ export type Work = {
   photo: {
     width: number;
     height: number;
+    caption?: string;
     // Display-only crop [x, y, width, height], in source pixels, at 4:5.
     crop: [number, number, number, number];
   };
@@ -93,8 +94,8 @@ export const works: Work[] = [
     image: "/images/a-snow-day.jpg",
     photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
     alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
-    sizes: ["9.45 × 11.81″"],
-    pricesUsd: { "9.45 × 11.81″": 40 },
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "psyduck-office",
@@ -108,8 +109,8 @@ export const works: Work[] = [
     image: "/images/psyduck-office.jpg",
     photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
     alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
-    sizes: ["9.45 × 11.81″"],
-    pricesUsd: { "9.45 × 11.81″": 40 },
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
     slug: "boba-by-the-bay",
@@ -121,6 +122,26 @@ export const works: Work[] = [
     photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
     alt: "Black-framed portrait of Boba wearing a blue harness, with the Golden Gate Bridge and yellow flowers behind him",
     sizes: ["5 × 7″"],
+  },
+  {
+    slug: "ghost-bakery",
+    title: "I Said Rise, Not Levitate",
+    subject: "Pikachu Bakery · The Ghost Shift",
+    collection: "Pokémon",
+    description: [
+      "The oven is warm. The dough is floating. The new assistants are all ghosts.",
+      "Pikachu is starting to think ‘extra hands’ was a poor choice of words.",
+    ].join("\n\n"),
+    image: "/images/ghost-bakery.jpg",
+    photo: {
+      width: 955,
+      height: 1280,
+      crop: [125, 150, 704, 880],
+      caption: "Display mockup using the photographed print.",
+    },
+    alt: "Black-framed display mockup of chef Pikachu in a warm bakery with Gastly, Haunter, and Gengar",
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
 ];
 

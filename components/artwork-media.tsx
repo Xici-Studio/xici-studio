@@ -106,7 +106,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
       </div>
       <p className="media-caption">
         {view === "photo"
-          ? "The finished print, photographed in its frame."
+          ? work.photo.caption ?? "The finished print, photographed in its frame."
           : "3D preview with colors from the photographed print."}
       </p>
     </section>

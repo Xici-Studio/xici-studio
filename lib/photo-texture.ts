@@ -8,6 +8,10 @@ type PhotoRegistration = {
 };
 
 const registrations: Record<string, PhotoRegistration> = {
+  "ghost-bakery": {
+    size: [955, 1280],
+    corners: [[211, 260], [743, 260], [743, 919], [211, 919]],
+  },
   "boba-by-the-bay": {
     size: [955, 1280],
     corners: [[289, 352], [664, 352], [664, 847], [289, 847]],

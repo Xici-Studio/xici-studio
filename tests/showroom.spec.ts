@@ -48,8 +48,9 @@ test("all print sizes use inches without changing available dimensions", async (
     "eevee-portrait": [large, small],
     "the-little-scream": [large, small],
     "a-little-kitchen-chaos": [large, small],
-    "a-snow-day": [large],
-    "psyduck-office": [large],
+    "a-snow-day": [large, small],
+    "psyduck-office": [large, small],
+    "ghost-bakery": [large, small],
     "boba-by-the-bay": ["5 × 7″"],
   };
   for (const work of works) {
