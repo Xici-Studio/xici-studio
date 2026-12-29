@@ -132,7 +132,7 @@ export const works: Work[] = [
       "The oven is warm. The dough is floating. The new assistants are all ghosts.",
       "Pikachu is starting to think ‘extra hands’ was a poor choice of words.",
     ].join("\n\n"),
-    image: "/images/ghost-bakery.jpg",
+    image: "/images/ghost-bakery-3cf0681eb957.jpg",
     photo: {
       width: 955,
       height: 1280,

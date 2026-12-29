@@ -15,6 +15,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".specifications")).toContainText("9.45 × 11.81″ — $40");
     await expect(page.locator(".specifications")).toContainText("6.93 × 8.66″ — $25");
     await expect(page.locator(".product-photo img")).toBeVisible();
+    await expect(page.locator(".product-photo img")).toHaveAttribute("src", /ghost-bakery-3cf0681eb957\.jpg/);
     await expect(page.locator(".media-caption")).toHaveText("Display mockup using the photographed print.");
     await page.goto("/");
     await page.getByRole("button", { name: "Pokémon", exact: true }).click();
