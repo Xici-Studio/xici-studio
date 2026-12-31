@@ -17,6 +17,7 @@ const ReliefViewer = dynamic(() => import("./relief-viewer"), {
 });
 
 export function ArtworkMedia({ work }: { work: Work }) {
+  const object = work.kind === "object";
   const searchParams = useSearchParams();
   const view = searchParams.get("view") === "3d" ? "model" : "photo";
 
@@ -33,7 +34,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
       <div
         className="media-tabs"
         role="tablist"
-        aria-label="Artwork view"
+        aria-label={object ? "Object view" : "Artwork view"}
         onKeyDown={(event) => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key))
             return;
@@ -60,7 +61,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
           aria-controls="artwork-panel"
           onClick={() => setView("photo")}
         >
-          The print
+          {object ? "The object" : "The print"}
         </button>
         <button
           id="model-tab"
@@ -91,7 +92,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
             >
               <CubeIcon />
               <span>
-                There’s more to the surface<small>Turn this print in 3D</small>
+                {object ? "A little order, from every angle" : "There’s more to the surface"}<small>{object ? "Turn this object in 3D" : "Turn this print in 3D"}</small>
               </span>
             </button>
           </div>
@@ -100,6 +101,8 @@ export function ArtworkMedia({ work }: { work: Work }) {
             slug={work.slug}
             title={work.title}
             photo={work.image}
+            textureMode={work.textureMode}
+            object={object}
             onBack={() => setView("photo")}
           />
         )}
@@ -107,7 +110,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
       <p className="media-caption">
         {view === "photo"
           ? work.photo.caption ?? "The finished print, photographed in its frame."
-          : "3D preview with colors from the photographed print."}
+          : object ? "3D preview with embedded photographed lid colors." : "3D preview with colors from the photographed print."}
       </p>
     </section>
   );

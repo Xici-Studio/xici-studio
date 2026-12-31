@@ -1,4 +1,8 @@
 export type Work = {
+  kind?: "object";
+  textureMode?: "embedded-photo";
+  material?: string;
+  dimensions?: string;
   slug: string;
   title: string;
   subject: string;
@@ -162,6 +166,24 @@ export const works: Work[] = [
     alt: "Black-framed display mockup of Eevee sleeping beside scarf-wearing Pikachu, a camera, and a map by a snowy window",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
+  },
+  {
+    kind: "object",
+    textureMode: "embedded-photo",
+    slug: "bambu-tool-head",
+    title: "Bambu Lab H3C/P3C Tool Head",
+    subject: "A Little Order · Tool Storage",
+    collection: "Playful Objects",
+    description: [
+      "Pikachu is ready for battle. Your tool heads are ready for their next print.",
+      "A blue, console-inspired storage box with a sliding lid, keeping a little order between adventures. Less hunting for tools. More printing.",
+    ].join("\n\n"),
+    image: "/images/bambu-tool-head.jpg",
+    photo: { width: 1800, height: 1350, crop: [0, 0, 1800, 1350], caption: "Photo-textured rendering of the storage box." },
+    alt: "Blue console-inspired tool storage box with a sliding Pikachu lid",
+    material: "PLA filament",
+    dimensions: "10.39 × 5.20 × 1.90″ (approximate, model-derived)",
+    sizes: [],
   },
 ];
 

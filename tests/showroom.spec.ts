@@ -54,7 +54,7 @@ test("all print sizes use inches without changing available dimensions", async (
     "winter-window": [large, small],
     "boba-by-the-bay": ["5 × 7″"],
   };
-  for (const work of works) {
+  for (const work of works.filter((work) => work.kind !== "object")) {
     await page.goto(`/works/${work.slug}`);
     const sizes = page.locator(".specifications > div").filter({ has: page.getByText("Print sizes", { exact: true }) }).locator("dd span");
     await expect(sizes).toHaveText(expected[work.slug].map((size) =>
@@ -232,7 +232,7 @@ for (const work of works) {
     await page.getByRole("button", { name: "Zoom in", exact: true }).click();
     await canvas.focus();
     await page.keyboard.press("ArrowLeft");
-    await page.getByRole("tab", { name: "The print", exact: true }).click();
+    await page.getByRole("tab", { name: work.kind === "object" ? "The object" : "The print", exact: true }).click();
     await expect(canvas).toHaveCount(0);
     expect(errors).toEqual([]);
   });

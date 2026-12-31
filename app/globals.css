@@ -247,11 +247,15 @@ svg {
 }
 .gallery-tools {
   gap: 28px;
+  min-width: 0;
 }
 .filters {
   gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 .filters button {
+  white-space: nowrap;
   padding: 8px 13px;
   font-size: 14px;
   color: #686e60;
@@ -267,6 +271,7 @@ svg {
 }
 .view-switch {
   gap: 2px;
+  flex-shrink: 0;
   padding-left: 23px;
   border-left: 1px solid var(--line);
 }
@@ -310,6 +315,10 @@ svg {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #efeeea;
+}
+.product-photo:has(.object-photo),
+.product-photo > .object-photo {
+  aspect-ratio: 4 / 3;
 }
 .print-photo > img {
   position: absolute;

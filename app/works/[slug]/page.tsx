@@ -33,6 +33,8 @@ export default async function WorkPage({
 }) {
   const work = getWork((await params).slug);
   if (!work) notFound();
+  const object = work.kind === "object";
+  const material = work.material ?? (object ? undefined : "PLA filament");
   const nextWork =
     works[(works.findIndex((w) => w.slug === work.slug) + 1) % works.length];
   return (
@@ -74,16 +76,16 @@ export default async function WorkPage({
           <dl className="specifications">
             <div>
               <dt>Medium</dt>
-              <dd>3D-printed relief</dd>
+              <dd>{object ? "3D-printed storage box" : "3D-printed relief"}</dd>
             </div>
-            <div>
+            {material && <div>
               <dt>Material</dt>
-              <dd>PLA filament</dd>
-            </div>
+              <dd>{material}</dd>
+            </div>}
             <div>
-              <dt>Print sizes</dt>
+              <dt>{object ? "Dimensions" : "Print sizes"}</dt>
               <dd>
-                {work.sizes.map((size) => (
+                {object ? work.dimensions : work.sizes.map((size) => (
                   <span key={size}>
                     {size}
                     {work.pricesUsd?.[size] !== undefined && ` — $${work.pricesUsd[size]}`}
@@ -101,10 +103,9 @@ export default async function WorkPage({
           <div className="relief-note">
             <CubeIcon />
             <div>
-              <h2>A new angle on the artwork.</h2>
+              <h2>{object ? "A little order, from every angle." : "A new angle on the artwork."}</h2>
               <p>
-                Switch to 3D and turn the artwork in your hands. See its colors
-                and raised shape from a different angle.
+                {object ? "Switch to 3D and take a spin around the box. A tidy little home for your next printing adventure." : "Switch to 3D and turn the artwork in your hands. See its colors and raised shape from a different angle."}
               </p>
             </div>
           </div>

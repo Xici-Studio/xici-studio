@@ -1,0 +1,15 @@
+{
+  "slug": "bambu-tool-head",
+  "model": "/models/bambu-tool-head.glb",
+  "dimensionsMm": [
+    264,
+    48.24,
+    132
+  ],
+  "sourceTriangles": 338570,
+  "previewTriangles": 157472,
+  "bytes": 1546372,
+  "colorNote": "Simplified assembled preview with the real photograph UV-projected onto the lid to preserve layered color blending. Case color sampled from the photograph. Tools are not included in the model.",
+  "textureMode": "embedded",
+  "compression": "draco"
+}

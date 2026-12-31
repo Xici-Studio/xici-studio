@@ -102,7 +102,9 @@ export function Gallery() {
               <p className="work-subject">{work.subject}</p>
               <p className="list-description">{work.description}</p>
             </div>
-            <span className="work-medium">3D-printed relief</span>
+            <span className="work-medium">
+              {work.kind === "object" ? "3D-printed storage box" : "3D-printed relief"}
+            </span>
           </article>
         ))}
         {view === "grid" && filter === "All works" && (

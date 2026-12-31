@@ -18,11 +18,15 @@ export default function ReliefViewer({
   slug,
   title,
   photo,
+  textureMode,
+  object = false,
   onBack,
 }: {
   slug: string;
   title: string;
   photo: string;
+  textureMode?: "embedded-photo";
+  object?: boolean;
   onBack: () => void;
 }) {
   const mount = useRef<HTMLDivElement>(null);
@@ -87,14 +91,49 @@ export default function ReliefViewer({
     const front = new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide });
     const backing = new THREE.MeshLambertMaterial({ color: "#30302d", side: THREE.DoubleSide });
     let fitDistance = 5.5;
+    let objectRadius = 1.8;
+    // Keep replaced glTF resources owned until teardown, including maps that
+    // are no longer reachable from the scene after material replacement.
+    const ownedMaterials = new Set<THREE.Material>();
+    const ownedTextures = new Set<THREE.Texture>();
+    const ownedGeometries = new Set<THREE.BufferGeometry>();
+    function ownMaterial(material: THREE.Material) {
+      ownedMaterials.add(material);
+      for (const value of Object.values(material)) {
+        if (value instanceof THREE.Texture) ownedTextures.add(value);
+      }
+    }
+    function ownObject(root: THREE.Object3D) {
+      root.traverse((child) => {
+        if (!(child instanceof THREE.Mesh)) return;
+        ownedGeometries.add(child.geometry);
+        (Array.isArray(child.material) ? child.material : [child.material]).forEach(ownMaterial);
+      });
+    }
+    function releaseResources() {
+      ownedTextures.forEach((map) => {
+        map.dispose();
+        // GLTFLoader uses ImageBitmap when supported; Texture.dispose does not close it.
+        if (typeof ImageBitmap !== "undefined" && map.image instanceof ImageBitmap) map.image.close();
+      });
+      ownedMaterials.forEach((material) => material.dispose());
+      ownedGeometries.forEach((geometry) => geometry.dispose());
+      ownedTextures.clear();
+      ownedMaterials.clear();
+      ownedGeometries.clear();
+    }
 
     function resetView() {
       const angle = 0.3;
-      camera.position.set(
-        Math.sin(angle) * fitDistance,
-        0.1 * fitDistance,
-        Math.cos(angle) * fitDistance,
-      );
+      if (object) {
+        camera.position.set(0.06, 0.85, 0.55).normalize().multiplyScalar(fitDistance);
+      } else {
+        camera.position.set(
+          Math.sin(angle) * fitDistance,
+          0.1 * fitDistance,
+          Math.cos(angle) * fitDistance,
+        );
+      }
       controls.target.set(0, 0, 0);
       controls.update();
       invalidate();
@@ -107,11 +146,17 @@ export default function ReliefViewer({
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
-      fitDistance =
+      const previousDistance = fitDistance;
+      const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+      const limitingFov = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
+      fitDistance = object ? objectRadius / Math.sin(limitingFov) * 1.12 :
         Math.max(
           3 / 2 / Math.tan(THREE.MathUtils.degToRad(19)),
           2.4 / 2 / Math.tan(THREE.MathUtils.degToRad(19)) / camera.aspect,
         ) * 1.16;
+      if (object && camera.position.lengthSq() > 0) {
+        camera.position.multiplyScalar(fitDistance / previousDistance);
+      }
       controls.minDistance = fitDistance * 0.22;
       controls.maxDistance = fitDistance * 2;
       invalidate();
@@ -185,17 +230,6 @@ export default function ReliefViewer({
     renderer.domElement.addEventListener("keydown", keyboard);
     renderer.domElement.addEventListener("webglcontextlost", contextLost);
 
-    function disposeObject(object: THREE.Object3D) {
-      object.traverse((child) => {
-        if (!(child instanceof THREE.Mesh)) return;
-        child.geometry.dispose();
-        const materials = child.material;
-        (Array.isArray(materials) ? materials : [materials]).forEach(
-          (material) => material.dispose(),
-        );
-      });
-    }
-
     const draco = new DRACOLoader();
     draco.setDecoderPath("/draco/");
     draco.setWorkerLimit(2);
@@ -211,30 +245,66 @@ export default function ReliefViewer({
         const gltf = await new GLTFLoader()
           .setDRACOLoader(draco)
           .parseAsync(buffer, "");
+        ownObject(gltf.scene);
         if (disposed) {
-          disposeObject(gltf.scene);
+          releaseResources();
           return;
         }
         // Add immediately so cleanup also owns the geometry during texture loading.
         scene.add(gltf.scene);
-        texture = await new THREE.TextureLoader().loadAsync(photo);
-        if (disposed) {
-          texture.dispose();
-          return;
-        }
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        front.map = texture;
-        front.needsUpdate = true;
         const box = new THREE.Box3().setFromObject(gltf.scene);
-        applyPhotoTexture(gltf.scene, box, slug, front, backing);
+        if (textureMode === "embedded-photo") {
+          const replacements = new Map<THREE.Material, THREE.Material>();
+          gltf.scene.traverse((child) => {
+            if (!(child instanceof THREE.Mesh)) return;
+            const preservePhoto = (material: THREE.Material) => {
+              if (!(material instanceof THREE.MeshStandardMaterial) || !material.map) return material;
+              let replacement = replacements.get(material);
+              if (!replacement) {
+                replacement = new THREE.MeshBasicMaterial({
+                  name: material.name,
+                  map: material.map,
+                  color: material.color,
+                  side: material.side,
+                  transparent: material.transparent,
+                  opacity: material.opacity,
+                  alphaTest: material.alphaTest,
+                  alphaMap: material.alphaMap,
+                  vertexColors: material.vertexColors,
+                  depthWrite: material.depthWrite,
+                });
+                replacements.set(material, replacement);
+                ownMaterial(replacement);
+              }
+              return replacement;
+            };
+            child.material = Array.isArray(child.material)
+              ? child.material.map(preservePhoto) : preservePhoto(child.material);
+          });
+        } else {
+          texture = await new THREE.TextureLoader().loadAsync(photo);
+          if (disposed) {
+            texture.dispose();
+            return;
+          }
+          texture.colorSpace = THREE.SRGBColorSpace;
+          texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          front.map = texture;
+          front.needsUpdate = true;
+          applyPhotoTexture(gltf.scene, box, slug, front, backing);
+        }
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
         gltf.scene.position.sub(center);
         const group = new THREE.Group();
         group.add(gltf.scene);
-        group.scale.setScalar(3 / size.y);
+        group.scale.setScalar(3 / (object ? Math.max(size.x, size.y, size.z) : size.y));
         scene.add(group);
+        if (object) {
+          objectRadius = new THREE.Box3().setFromObject(group).getBoundingSphere(new THREE.Sphere()).radius;
+          resize();
+          resetView();
+        }
         setStatus("ready");
         invalidate();
       } catch (error) {
@@ -255,7 +325,7 @@ export default function ReliefViewer({
       controls.dispose();
       renderer.domElement.removeEventListener("keydown", keyboard);
       renderer.domElement.removeEventListener("webglcontextlost", contextLost);
-      disposeObject(scene);
+      releaseResources();
       texture?.dispose();
       front.dispose();
       backing.dispose();
@@ -265,7 +335,7 @@ export default function ReliefViewer({
       renderer.domElement.remove();
       api.current = null;
     };
-  }, [slug, title, photo, attempt]);
+  }, [slug, title, photo, textureMode, object, attempt]);
 
   return (
     <div className="relief-viewer">
@@ -274,7 +344,7 @@ export default function ReliefViewer({
         {status === "loading" && (
           <div className="viewer-loading" role="status">
             <CubeIcon />
-            <p>Loading the artwork…</p>
+            <p>{object ? "Loading the object…" : "Loading the artwork…"}</p>
           </div>
         )}
         {status === "error" && (
@@ -293,7 +363,7 @@ export default function ReliefViewer({
                 Try again
               </button>
               <button className="text-link" onClick={onBack}>
-                Back to the print
+                {object ? "Back to the object" : "Back to the print"}
               </button>
             </div>
           </div>
