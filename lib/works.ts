@@ -145,7 +145,7 @@ export const works: Work[] = [
   },
   {
     slug: "winter-window",
-    title: "we can go out later",
+    title: "We Can Go Out Later",
     subject: "A Winter Getaway · By the Window",
     collection: "Pokémon",
     description: [

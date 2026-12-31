@@ -5,7 +5,7 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     const response = await page.goto("/works/winter-window");
     expect(response?.status()).toBe(200);
-    await expect(page.locator("h1")).toHaveText("we can go out later");
+    await expect(page.locator("h1")).toHaveText("We Can Go Out Later");
     await expect(page.locator(".product-copy > .eyebrow")).toHaveText("Pokémon");
     await expect(page.locator(".product-subject")).toHaveText("A Winter Getaway · By the Window");
     await expect(page.locator(".product-description p")).toHaveText([
@@ -19,8 +19,8 @@ for (const width of [1440, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.goto("/");
     await page.getByRole("button", { name: "Pokémon", exact: true }).click();
-    await expect(page.getByRole("link", { name: "View we can go out later", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "View We Can Go Out Later", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Pet Portraits", exact: true }).click();
-    await expect(page.getByRole("link", { name: "View we can go out later", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "View We Can Go Out Later", exact: true })).toHaveCount(0);
   });
 }
