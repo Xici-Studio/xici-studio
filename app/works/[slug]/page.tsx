@@ -103,7 +103,7 @@ export default async function WorkPage({
           <div className="relief-note">
             <CubeIcon />
             <div>
-              <h2>{object ? "A little order, from every angle." : "A new angle on the artwork."}</h2>
+              <h2>{object ? "Turn this object into 3D" : "A new angle on the artwork."}</h2>
               <p>
                 {object ? "Switch to 3D and take a spin around the box. A tidy little home for your next printing adventure." : "Switch to 3D and turn the artwork in your hands. See its colors and raised shape from a different angle."}
               </p>

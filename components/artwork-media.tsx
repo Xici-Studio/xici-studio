@@ -92,7 +92,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
             >
               <CubeIcon />
               <span>
-                {object ? "A little order, from every angle" : "There’s more to the surface"}<small>{object ? "Turn this object in 3D" : "Turn this print in 3D"}</small>
+                {object ? "Turn this object into 3D" : <>There’s more to the surface<small>Turn this print in 3D</small></>}
               </span>
             </button>
           </div>
