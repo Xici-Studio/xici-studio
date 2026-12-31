@@ -10,6 +10,7 @@ import { applyPhotoTexture } from "@/lib/photo-texture";
 
 type ViewerAPI = {
   reset: () => void;
+  toggleInterior: () => void;
   zoom: (factor: number) => void;
   rotate: (x: number, y: number) => void;
 };
@@ -19,6 +20,7 @@ export default function ReliefViewer({
   title,
   photo,
   textureMode,
+  interiorLidNode,
   object = false,
   onBack,
 }: {
@@ -26,6 +28,7 @@ export default function ReliefViewer({
   title: string;
   photo: string;
   textureMode?: "embedded-photo";
+  interiorLidNode?: string;
   object?: boolean;
   onBack: () => void;
 }) {
@@ -35,6 +38,8 @@ export default function ReliefViewer({
     "loading",
   );
   const [attempt, setAttempt] = useState(0);
+  const [inside, setInside] = useState(false);
+  const [hasInterior, setHasInterior] = useState(false);
 
   useEffect(() => {
     const host = mount.current;
@@ -47,6 +52,8 @@ export default function ReliefViewer({
     scene.background = new THREE.Color("#ecebe5");
     const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
     setStatus("loading");
+    setInside(false);
+    setHasInterior(false);
 
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -82,7 +89,8 @@ export default function ReliefViewer({
     }
     controls.addEventListener("change", invalidate);
     // Soft, neutral light for the plain backing.
-    scene.add(new THREE.AmbientLight("#ffffff", 0.85));
+    const ambient = new THREE.AmbientLight("#ffffff", 0.85);
+    scene.add(ambient);
     const key = new THREE.DirectionalLight("#ffffff", 0.2);
     key.position.set(-3, 4, 6);
     scene.add(key);
@@ -92,6 +100,8 @@ export default function ReliefViewer({
     const backing = new THREE.MeshLambertMaterial({ color: "#30302d", side: THREE.DoubleSide });
     let fitDistance = 5.5;
     let objectRadius = 1.8;
+    let lid: THREE.Object3D | undefined;
+    let interiorVisible = false;
     // Keep replaced glTF resources owned until teardown, including maps that
     // are no longer reachable from the scene after material replacement.
     const ownedMaterials = new Set<THREE.Material>();
@@ -126,7 +136,11 @@ export default function ReliefViewer({
     function resetView() {
       const angle = 0.3;
       if (object) {
-        camera.position.set(0.06, 0.85, 0.55).normalize().multiplyScalar(fitDistance);
+        camera.position.set(
+          interiorVisible ? 0.02 : 0.06,
+          interiorVisible ? 0.97 : 0.85,
+          interiorVisible ? 0.32 : 0.55,
+        ).normalize().multiplyScalar(fitDistance);
       } else {
         camera.position.set(
           Math.sin(angle) * fitDistance,
@@ -168,6 +182,17 @@ export default function ReliefViewer({
 
     api.current = {
       reset: resetView,
+      toggleInterior: () => {
+        if (!lid || disposed) return;
+        interiorVisible = !interiorVisible;
+        lid.visible = !interiorVisible;
+        // A stronger modelling light makes the interior recesses readable;
+        // restore the original lighting when returning to the colored lid.
+        ambient.intensity = interiorVisible ? 1 : 0.85;
+        key.intensity = interiorVisible ? 2.2 : 0.2;
+        setInside(interiorVisible);
+        resetView();
+      },
       zoom: (factor) => {
         const offset = camera.position.clone().sub(controls.target);
         offset.setLength(
@@ -253,6 +278,11 @@ export default function ReliefViewer({
         // Add immediately so cleanup also owns the geometry during texture loading.
         scene.add(gltf.scene);
         const box = new THREE.Box3().setFromObject(gltf.scene);
+        if (object && interiorLidNode) {
+          lid = gltf.scene.getObjectByName(interiorLidNode);
+          if (!lid) throw new Error("Interior lid node unavailable");
+          setHasInterior(true);
+        }
         if (textureMode === "embedded-photo") {
           const replacements = new Map<THREE.Material, THREE.Material>();
           gltf.scene.traverse((child) => {
@@ -335,7 +365,7 @@ export default function ReliefViewer({
       renderer.domElement.remove();
       api.current = null;
     };
-  }, [slug, title, photo, textureMode, object, attempt]);
+  }, [slug, title, photo, textureMode, interiorLidNode, object, attempt]);
 
   return (
     <div className="relief-viewer">
@@ -370,6 +400,15 @@ export default function ReliefViewer({
         )}
         {status === "ready" && (
           <>
+            {hasInterior && (
+              <button
+                className="viewer-interior-toggle"
+                aria-pressed={inside}
+                onClick={() => api.current?.toggleInterior()}
+              >
+                {inside ? "Show lid" : "Show inside"}
+              </button>
+            )}
             <button className="viewer-reset" onClick={() => api.current?.reset()}>
               Reset view
             </button>
@@ -393,6 +432,9 @@ export default function ReliefViewer({
           </>
         )}
       </div>
+      {status === "ready" && inside && (
+        <p className="viewer-interior-caption">Interior layout from the model; tools are not included.</p>
+      )}
     </div>
   );
 }

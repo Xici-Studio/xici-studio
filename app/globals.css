@@ -712,7 +712,8 @@ svg {
   position: relative;
   height: clamp(390px, 47vw, 630px);
 }
-.viewer-reset {
+.viewer-reset,
+.viewer-interior-toggle {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -722,8 +723,18 @@ svg {
   color: var(--ink);
   font-size: 14px;
 }
-.viewer-reset:hover {
+.viewer-interior-toggle {
+  left: 16px;
+  right: auto;
+}
+.viewer-reset:hover,
+.viewer-interior-toggle:hover {
   background: white;
+}
+.viewer-interior-caption {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted);
 }
 .canvas-mount {
   position: absolute;

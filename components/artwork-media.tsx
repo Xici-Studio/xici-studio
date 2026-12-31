@@ -102,6 +102,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
             title={work.title}
             photo={work.image}
             textureMode={work.textureMode}
+            interiorLidNode={work.interiorLidNode}
             object={object}
             onBack={() => setView("photo")}
           />

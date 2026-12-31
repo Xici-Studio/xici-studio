@@ -1,6 +1,7 @@
 export type Work = {
   kind?: "object";
   textureMode?: "embedded-photo";
+  interiorLidNode?: string;
   material?: string;
   dimensions?: string;
   slug: string;
@@ -170,16 +171,17 @@ export const works: Work[] = [
   {
     kind: "object",
     textureMode: "embedded-photo",
+    interiorLidNode: "Lid",
     slug: "bambu-tool-head",
     title: "Bambu Lab H3C/P3C Tool Head",
-    subject: "A Little Order · Tool Storage",
+    subject: "Tool Storage",
     collection: "Playful Objects",
     description: [
       "Pikachu is ready for battle. Your tool heads are ready for their next print.",
       "A blue, console-inspired storage box with a sliding lid, keeping a little order between adventures. Less hunting for tools. More printing.",
     ].join("\n\n"),
-    image: "/images/bambu-tool-head.jpg",
-    photo: { width: 1800, height: 1350, crop: [0, 0, 1800, 1350], caption: "Photo-textured rendering of the storage box." },
+    image: "/images/bambu-tool-head-b6bb9da10cbc.jpg",
+    photo: { width: 1280, height: 960, crop: [0, 0, 1280, 960], caption: "Display image of the storage box." },
     alt: "Blue console-inspired tool storage box with a sliding Pikachu lid",
     material: "PLA filament",
     dimensions: "10.39 × 5.20 × 1.90″ (approximate, model-derived)",
