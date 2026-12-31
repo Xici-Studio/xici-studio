@@ -1,22 +1,26 @@
 import Image from "next/image";
 import type { Work } from "@/lib/works";
 
-/** A consistent display crop around each frame; original photo files stay intact. */
+/** Prepared object gallery sources or display crops; detail photos stay intact. */
 export function PrintPhoto({
   work,
   sizes,
   priority = false,
+  detail = false,
 }: {
   work: Work;
   sizes: string;
   priority?: boolean;
+  detail?: boolean;
 }) {
-  const { width, height, crop } = work.photo;
+  const gallery = work.kind === "object" && !detail ? work.photo.gallery : undefined;
+  const { width, height } = gallery ?? work.photo;
+  const { crop } = work.photo;
   const [x, y, cropWidth, cropHeight] = crop;
   return (
     <div className={`print-photo${work.kind === "object" ? " object-photo" : ""}`}>
       <Image
-        src={work.image}
+        src={gallery?.src ?? work.image}
         alt={work.alt}
         width={width}
         height={height}

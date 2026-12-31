@@ -44,7 +44,7 @@ for (const width of [1440, 390]) {
     };
     const closed = await shot();
     await toggle.click();
-    const showLid = page.getByRole("button", { name: "Show lid", exact: true });
+    const showLid = page.getByRole("button", { name: "Show object", exact: true });
     await expect(showLid).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText("Interior layout from the model; tools are not included.", { exact: true })).toBeVisible();
     const inside = await shot();

@@ -83,6 +83,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
           <div className="product-photo">
             <PrintPhoto
               work={work}
+              detail
               priority
               sizes="(max-width: 800px) 100vw, 60vw"
             />
@@ -92,7 +93,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
             >
               <CubeIcon />
               <span>
-                {object ? "Turn this object into 3D" : <>There’s more to the surface<small>Turn this print in 3D</small></>}
+                {object ? "Turn this object into 3D" : "View this print in 3D"}
               </span>
             </button>
           </div>

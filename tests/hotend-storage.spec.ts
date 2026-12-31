@@ -14,7 +14,7 @@ test("hotend storage has its own product route", async ({ page }) => {
   await expect(page.locator(".product-description")).toHaveText(description);
   await expect(page.locator(".specifications")).toContainText("3D-printed storage box");
   await expect(page.locator(".specifications")).toContainText("PLA filament");
-  await expect(page.locator(".specifications")).toContainText("2.99 × 3.07 × 1.16″ (approximate, model-derived)");
+  await expect(page.locator(".specifications")).toContainText("2.99 × 3.07 × 1.16″");
   await expect(page.locator(".product-layout")).not.toContainText(/Print sizes|relief|frame|artwork|\$|in stock|compatible with/i);
   const image = page.locator(".product-photo img");
   await expect(image).toHaveAttribute("src", /bambu-hotend-storage\.jpg/);
@@ -33,7 +33,7 @@ test("hotend catalog preserves approved object facts without pricing", () => {
     subject: "Tool Storage",
     collection: "Playful Objects",
     material: "PLA filament",
-    dimensions: "2.99 × 3.07 × 1.16″ (approximate, model-derived)",
+    dimensions: "2.99 × 3.07 × 1.16″",
     image: "/images/bambu-hotend-storage.jpg",
     photo: { width: 1280, height: 960, crop: [0, 0, 1280, 960], caption: "Display image of the hotend storage box." },
     sizes: [],
@@ -112,7 +112,7 @@ for (const width of [1440, 390]) {
     }, [first.toString("base64"), second.toString("base64")]);
     const closed = await shot();
     await toggle.click();
-    const showLid = page.getByRole("button", { name: "Show lid", exact: true });
+    const showLid = page.getByRole("button", { name: "Show object", exact: true });
     await expect(showLid).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText("Interior layout from the model; tools are not included.", { exact: true })).toBeVisible();
     const inside = await shot();

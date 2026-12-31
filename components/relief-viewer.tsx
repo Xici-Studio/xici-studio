@@ -406,7 +406,7 @@ export default function ReliefViewer({
                 aria-pressed={inside}
                 onClick={() => api.current?.toggleInterior()}
               >
-                {inside ? "Show lid" : "Show inside"}
+                {inside ? "Show object" : "Show inside"}
               </button>
             )}
             <button className="viewer-reset" onClick={() => api.current?.reset()}>

@@ -55,6 +55,7 @@ export default async function WorkPage({
               <div className="product-photo">
                 <PrintPhoto
                   work={work}
+                  detail
                   priority
                   sizes="(max-width: 800px) 100vw, 60vw"
                 />

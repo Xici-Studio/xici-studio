@@ -14,6 +14,8 @@ export type Work = {
     width: number;
     height: number;
     caption?: string;
+    // Prepared 4:5 source for gallery cards and next-work thumbnails only.
+    gallery?: { src: string; width: number; height: number };
     // Display-only crop [x, y, width, height], in source pixels, at 4:5.
     crop: [number, number, number, number];
   };
@@ -181,10 +183,14 @@ export const works: Work[] = [
       "A blue, console-inspired storage box with a sliding lid, keeping a little order between adventures. Less hunting for tools. More printing.",
     ].join("\n\n"),
     image: "/images/bambu-tool-head-b6bb9da10cbc.jpg",
-    photo: { width: 1280, height: 960, crop: [0, 0, 1280, 960], caption: "Display image of the storage box." },
+    photo: {
+      width: 1280, height: 960, crop: [0, 0, 1280, 960],
+      caption: "Display image of the storage box.",
+      gallery: { src: "/images/bambu-tool-head-gallery.jpg", width: 960, height: 1200 },
+    },
     alt: "Blue console-inspired tool storage box with a sliding Pikachu lid",
     material: "PLA filament",
-    dimensions: "10.39 × 5.20 × 1.90″ (approximate, model-derived)",
+    dimensions: "10.39 × 5.20 × 1.90″",
     sizes: [],
   },
   {
@@ -197,10 +203,14 @@ export const works: Work[] = [
     collection: "Playful Objects",
     description: "Pikachu and Eevee are keeping your hotends company. A little less searching, a little more printing.",
     image: "/images/bambu-hotend-storage.jpg",
-    photo: { width: 1280, height: 960, crop: [0, 0, 1280, 960], caption: "Display image of the hotend storage box." },
+    photo: {
+      width: 1280, height: 960, crop: [0, 0, 1280, 960],
+      caption: "Display image of the hotend storage box.",
+      gallery: { src: "/images/bambu-hotend-storage-gallery.jpg", width: 704, height: 880 },
+    },
     alt: "Orange console-inspired hotend storage box with Pikachu and Eevee on the lid",
     material: "PLA filament",
-    dimensions: "2.99 × 3.07 × 1.16″ (approximate, model-derived)",
+    dimensions: "2.99 × 3.07 × 1.16″",
     sizes: [],
   },
 ];
