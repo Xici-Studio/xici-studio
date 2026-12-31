@@ -143,6 +143,26 @@ export const works: Work[] = [
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
+  {
+    slug: "winter-window",
+    title: "we can go out later",
+    subject: "A Winter Getaway · By the Window",
+    collection: "Pokémon",
+    description: [
+      "A snowy village, a warm scarf, and the best seat by the window.",
+      "Pikachu is ready to explore. Eevee has other plans. For now, the mountains can wait.",
+    ].join("\n\n"),
+    image: "/images/winter-window-original-71cd726d5aaf.jpg",
+    photo: {
+      width: 955,
+      height: 1280,
+      crop: [125, 150, 704, 880],
+      caption: "Display mockup using the photographed print.",
+    },
+    alt: "Black-framed display mockup of Eevee sleeping beside scarf-wearing Pikachu, a camera, and a map by a snowy window",
+    sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
+    pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
+  },
 ];
 
 export function getWork(slug: string) {

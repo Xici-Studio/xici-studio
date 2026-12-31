@@ -1,0 +1,15 @@
+{
+  "slug": "winter-window",
+  "source": "winter-window.3mf",
+  "model": "/models/winter-window.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.88
+  ],
+  "sourceTriangles": 17867158,
+  "previewTriangles": 1928738,
+  "bytes": 9807816,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}

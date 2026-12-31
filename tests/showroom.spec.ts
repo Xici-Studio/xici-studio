@@ -51,6 +51,7 @@ test("all print sizes use inches without changing available dimensions", async (
     "a-snow-day": [large, small],
     "psyduck-office": [large, small],
     "ghost-bakery": [large, small],
+    "winter-window": [large, small],
     "boba-by-the-bay": ["5 × 7″"],
   };
   for (const work of works) {
