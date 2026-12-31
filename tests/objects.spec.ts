@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { works } from "../lib/works";
 
 const title = "Bambu Lab H3C/P3C Tool Head";
 const route = "/works/bambu-tool-head";
@@ -88,9 +89,11 @@ for (const mobile of [false, true]) {
     await page.goto("/");
     if (mobile) await page.getByRole("button", { name: "List view", exact: true }).click();
     await page.getByRole("button", { name: "Playful Objects", exact: true }).click();
-    await expect(page.locator(".work-card")).toHaveCount(1);
-    await expect(page.locator(".work-collection")).toHaveText("Playful Objects");
-    const image = page.locator(".work-card img");
+    const collection = works.filter((work) => work.collection === "Playful Objects");
+    await expect(page.locator(".work-card")).toHaveCount(collection.length);
+    await expect(page.locator(".work-collection")).toHaveText(collection.map(() => "Playful Objects"));
+    const card = page.locator(".work-card").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    const image = card.locator("img");
     await expect(image).toHaveCSS("object-fit", "contain");
     await expect(image).toHaveCSS("width", await image.locator("..").evaluate((el) => `${el.clientWidth}px`));
     await page.getByRole("link", { name: `View ${title}`, exact: true }).click();
@@ -101,7 +104,9 @@ for (const mobile of [false, true]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.goto("/");
     await page.getByRole("button", { name: "Pokémon", exact: true }).click();
-    await expect(page.getByRole("link", { name: `View ${title}`, exact: true })).toHaveCount(0);
+    for (const work of collection) {
+      await expect(page.getByRole("link", { name: `View ${work.title}`, exact: true })).toHaveCount(0);
+    }
   });
 }
 

@@ -1,0 +1,15 @@
+{
+  "slug": "bambu-hotend-storage",
+  "model": "/models/bambu-hotend-storage.glb",
+  "dimensionsMm": [
+    76,
+    29.44,
+    78
+  ],
+  "sourceTriangles": 297144,
+  "previewTriangles": 136060,
+  "bytes": 1578024,
+  "colorNote": "Simplified assembled preview with the supplied display image registered to the lid to preserve layered color blending; no hotends are included in the model.",
+  "textureMode": "embedded",
+  "compression": "draco"
+}

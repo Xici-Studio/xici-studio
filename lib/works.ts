@@ -187,6 +187,22 @@ export const works: Work[] = [
     dimensions: "10.39 × 5.20 × 1.90″ (approximate, model-derived)",
     sizes: [],
   },
+  {
+    kind: "object",
+    textureMode: "embedded-photo",
+    interiorLidNode: "Lid",
+    slug: "bambu-hotend-storage",
+    title: "Bambu Lab H3C/P3C Hotend Storage",
+    subject: "Tool Storage",
+    collection: "Playful Objects",
+    description: "Pikachu and Eevee are keeping your hotends company. A little less searching, a little more printing.",
+    image: "/images/bambu-hotend-storage.jpg",
+    photo: { width: 1280, height: 960, crop: [0, 0, 1280, 960], caption: "Display image of the hotend storage box." },
+    alt: "Orange console-inspired hotend storage box with Pikachu and Eevee on the lid",
+    material: "PLA filament",
+    dimensions: "2.99 × 3.07 × 1.16″ (approximate, model-derived)",
+    sizes: [],
+  },
 ];
 
 export function getWork(slug: string) {
