@@ -65,6 +65,7 @@ test("all print sizes use inches without changing available dimensions", async (
     "psyduck-office": [large, small],
     "ghost-bakery": [large, small],
     "winter-window": [large, small],
+    "painting-tomorrow": [large],
     "boba-by-the-bay": ["5 × 7″"],
   };
   for (const work of works.filter((work) => work.kind !== "object")) {

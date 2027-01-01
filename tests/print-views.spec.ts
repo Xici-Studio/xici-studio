@@ -46,8 +46,8 @@ test("print selector switches static views and restores the untouched front", as
   expect(models).toEqual([]);
 });
 
-test("exactly nine artworks declare accurately labeled portrait renders, not object boxes", () => {
-  expect(artworks).toHaveLength(9);
+test("exactly ten artworks declare accurately labeled portrait renders, not object boxes", () => {
+  expect(artworks).toHaveLength(10);
   for (const work of artworks) {
     // Read through an optional shape so this test also compiles before implementation.
     const photo = work.photo as typeof work.photo & {
@@ -108,7 +108,7 @@ test("all artwork product selectors fit mobile while gallery sources stay origin
     expect(source((await page.locator(".product-photo img").getAttribute("src"))!)).toBe(work.image);
   }
   await page.goto("/");
-  await expect(page.locator(".work-card")).toHaveCount(9);
+  await expect(page.locator(".work-card")).toHaveCount(artworks.length);
   for (const work of artworks) {
     const image = page.locator(`.work-card a[href="/works/${work.slug}"] img`);
     expect(source((await image.getAttribute("src"))!)).toBe(work.image);

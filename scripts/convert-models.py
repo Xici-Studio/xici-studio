@@ -29,6 +29,7 @@ SOURCES = {
     "boba-by-the-bay": "boba-by-the-bay.3mf",
     "ghost-bakery": "ghost-bakery.3mf",
     "winter-window": "winter-window.3mf",
+    "painting-tomorrow": "painting-tomorrow.3mf",
 }
 NS = {"c": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
 PROD = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}"

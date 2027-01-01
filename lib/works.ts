@@ -191,6 +191,32 @@ export const works: Work[] = [
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
   },
   {
+    slug: "painting-tomorrow",
+    title: "Painting Tomorrow",
+    subject: "Making Tomorrow",
+    collection: "Making Tomorrow",
+    description: [
+      "Overlooking San Francisco, an artist and her little companion watch as a monochromatic world comes to life through the strokes of her paintbrush.",
+      "Color flows across the sky, breathes life into the city, and transforms the ordinary into something extraordinary. Yet some corners remain untouched, holding space for possibilities still waiting to be discovered.",
+      "Painting Tomorrow is a reflection on imagination, creativity, and the quiet beauty of becoming. A reminder that the future is not something we simply wait for, but something we have the freedom to create, one brushstroke at a time.",
+    ].join("\n\n"),
+    image: "/images/painting-tomorrow-display-5e2af66f5b75.jpg",
+    photo: {
+      width: 955, height: 1280, crop: [125, 150, 704, 880],
+      caption: "Artwork photographed from the finished print, shown in a display mockup.",
+      additionalViews: [{
+        src: "/images/painting-tomorrow-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Painting Tomorrow, with colors from the photographed print",
+      }],
+    },
+    alt: "Black-framed display mockup of an artist and her little companion overlooking San Francisco as painted color brings a monochromatic world to life",
+    sizes: ["9.45 × 11.81″"],
+  },
+  {
     slug: "boba-by-the-bay",
     title: "Boba by the Bay",
     subject: "Boba · Golden Gate Bridge",

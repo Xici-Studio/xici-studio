@@ -18,8 +18,8 @@ for (const width of [1440, 390]) {
       const links = page.locator(".work-card .work-image-link");
       const order = () => links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
       const heading = page.getByRole("heading", { name: /^Selected works/ });
-      await expect(links).toHaveCount(9);
-      await expect(heading).toHaveText("Selected works (9)");
+      await expect(links).toHaveCount(artworks.length);
+      await expect(heading).toHaveText(`Selected works (${artworks.length})`);
       expect((await order()).slice().sort()).toEqual(artworks.map((work) => `/works/${work.slug}`).sort());
       for (const work of objects) await expect(page.locator(`.work-card a[href="/works/${work.slug}"]`)).toHaveCount(0);
       const shuffled = [...works.slice(1), works[0]].filter((work) => work.collection !== "Playful Objects");
@@ -33,8 +33,8 @@ for (const width of [1440, 390]) {
       await page.getByRole("button", { name: layout === "grid" ? "List view" : "Grid view", exact: true }).click();
       expect(await order()).toEqual(objectOrder);
       await page.getByRole("button", { name: "All works", exact: true }).click();
-      await expect(links).toHaveCount(9);
-      await expect(heading).toHaveText("Selected works (9)");
+      await expect(links).toHaveCount(artworks.length);
+      await expect(heading).toHaveText(`Selected works (${artworks.length})`);
       expect(await order()).toEqual(initialOrder);
       for (const work of objects) await expect(page.locator(`.work-card a[href="/works/${work.slug}"]`)).toHaveCount(0);
       expect(models).toEqual([]);

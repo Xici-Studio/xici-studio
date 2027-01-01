@@ -1,0 +1,15 @@
+{
+  "slug": "painting-tomorrow",
+  "source": "painting-tomorrow.3mf",
+  "model": "/models/painting-tomorrow.glb",
+  "dimensionsMm": [
+    240,
+    300,
+    2.88
+  ],
+  "sourceTriangles": 20971850,
+  "previewTriangles": 2142718,
+  "bytes": 10954400,
+  "colorNote": "Filament palette approximation; photographs show the finished print.",
+  "compression": "draco"
+}
