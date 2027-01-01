@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { works } from "../lib/works";
 
 const objects = [
   {
     slug: "bambu-tool-head",
     original: "/images/bambu-tool-head-b6bb9da10cbc.jpg",
-    gallery: "/images/bambu-tool-head-gallery.jpg",
     width: 960,
     height: 1200,
     dimensions: "10.39 × 5.20 × 1.90″",
@@ -13,7 +13,6 @@ const objects = [
   {
     slug: "bambu-hotend-storage",
     original: "/images/bambu-hotend-storage.jpg",
-    gallery: "/images/bambu-hotend-storage-gallery-scale-c9253bf290d2.jpg",
     width: 960,
     height: 1200,
     dimensions: "2.99 × 3.07 × 1.16″",
@@ -22,6 +21,8 @@ const objects = [
 ];
 
 for (const object of objects) {
+  const currentWork = works.find((work) => work.slug === object.slug)!;
+  const matchedGalleryPattern = new RegExp(`^/images/${object.slug}-gallery-matched-[a-f0-9]{12}\\.jpg$`);
   for (const width of [1440, 390]) {
     test(`${object.slug} gallery uses a whole native 4:5 image at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
@@ -31,7 +32,8 @@ for (const object of objects) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute("width", String(object.width));
       await expect(image).toHaveAttribute("height", String(object.height));
-      await expect(image).toHaveAttribute("src", new RegExp(encodeURIComponent(object.gallery)));
+      expect(currentWork.photo.gallery?.src).toMatch(matchedGalleryPattern);
+      await expect(image).toHaveAttribute("src", new RegExp(encodeURIComponent(currentWork.photo.gallery!.src)));
       await expect(image).toHaveCSS("object-fit", "contain");
       await expect.poll(() => image.evaluate((element) => {
         const image = element as HTMLImageElement;
@@ -67,7 +69,8 @@ for (const object of objects) {
   test(`${object.slug} next-work thumbnail uses the gallery source`, async ({ page }) => {
     await page.goto(`/works/${object.previous}`);
     const image = page.locator(`.next-work-photo[href="/works/${object.slug}"] img`);
-    await expect(image).toHaveAttribute("src", new RegExp(encodeURIComponent(object.gallery)));
+    expect(currentWork.photo.gallery?.src).toMatch(matchedGalleryPattern);
+    await expect(image).toHaveAttribute("src", new RegExp(encodeURIComponent(currentWork.photo.gallery!.src)));
     await expect(image).toHaveAttribute("width", String(object.width));
     await expect(image).toHaveAttribute("height", String(object.height));
     await expect(image).toHaveCSS("object-fit", "contain");

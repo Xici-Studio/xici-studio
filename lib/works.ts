@@ -283,7 +283,7 @@ export const works: Work[] = [
     photo: {
       width: 1280, height: 960, crop: [0, 0, 1280, 960],
       caption: "Display image of the storage box.",
-      gallery: { src: "/images/bambu-tool-head-gallery.jpg", width: 960, height: 1200 },
+      gallery: { src: "/images/bambu-tool-head-gallery-matched-007d7cd49758.jpg", width: 960, height: 1200 },
     },
     alt: "Blue console-inspired tool storage box with a sliding Pikachu lid",
     material: "PLA filament",
@@ -303,7 +303,7 @@ export const works: Work[] = [
     photo: {
       width: 1280, height: 960, crop: [0, 0, 1280, 960],
       caption: "Display image of the hotend storage box.",
-      gallery: { src: "/images/bambu-hotend-storage-gallery-scale-c9253bf290d2.jpg", width: 960, height: 1200 },
+      gallery: { src: "/images/bambu-hotend-storage-gallery-matched-fdebbbf159d3.jpg", width: 960, height: 1200 },
     },
     alt: "Orange console-inspired hotend storage box with Pikachu and Eevee on the lid",
     material: "PLA filament",
