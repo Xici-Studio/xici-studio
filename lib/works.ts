@@ -206,7 +206,7 @@ export const works: Work[] = [
     photo: {
       width: 1280, height: 960, crop: [0, 0, 1280, 960],
       caption: "Display image of the hotend storage box.",
-      gallery: { src: "/images/bambu-hotend-storage-gallery.jpg", width: 704, height: 880 },
+      gallery: { src: "/images/bambu-hotend-storage-gallery-scale-c9253bf290d2.jpg", width: 960, height: 1200 },
     },
     alt: "Orange console-inspired hotend storage box with Pikachu and Eevee on the lid",
     material: "PLA filament",

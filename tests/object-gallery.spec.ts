@@ -13,9 +13,9 @@ const objects = [
   {
     slug: "bambu-hotend-storage",
     original: "/images/bambu-hotend-storage.jpg",
-    gallery: "/images/bambu-hotend-storage-gallery.jpg",
-    width: 704,
-    height: 880,
+    gallery: "/images/bambu-hotend-storage-gallery-scale-c9253bf290d2.jpg",
+    width: 960,
+    height: 1200,
     dimensions: "2.99 × 3.07 × 1.16″",
     previous: "bambu-tool-head",
   },
