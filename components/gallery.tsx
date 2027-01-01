@@ -25,13 +25,15 @@ export function Gallery() {
   }, []);
 
   const visible = orderedWorks.filter(
-    (work) => filter === "All works" || work.collection === filter,
+    (work) => filter === "All works"
+      ? work.collection !== "Playful Objects"
+      : work.collection === filter,
   );
   return (
     <section id="work" className="work-section" aria-labelledby="work-heading">
       <div className="gallery-toolbar">
         <h2 id="work-heading">
-          Selected works <span>({works.length})</span>
+          Selected works <span>({visible.length})</span>
         </h2>
         <div className="gallery-tools">
           <div className="filters" aria-label="Filter works">

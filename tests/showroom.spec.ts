@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { works } from "../lib/works";
 
+const allWorks = works.filter((work) => work.collection !== "Playful Objects");
+
 test("gallery shuffles fresh visits but stays stable while browsing", async ({ page }) => {
   // Vercel serves this analytics endpoint only in deployment, not next start.
   await page.route("**/_vercel/insights/script.js", (route) => route.fulfill({
@@ -19,22 +21,33 @@ test("gallery shuffles fresh visits but stays stable while browsing", async ({ p
   const links = page.locator(".work-card .work-image-link");
   const order = () => links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
   const urls = works.map((work) => `/works/${work.slug}`);
+  // Shuffle the complete catalog first, then apply the default collection filter.
   const shuffled = [...urls.slice(1), urls[0]];
+  const eligible = (url: string) => allWorks.some((work) => `/works/${work.slug}` === url);
+  const shuffledAllWorks = shuffled.filter(eligible);
   await page.goto("/?testRandom=0");
-  await expect.poll(order).toEqual(shuffled);
+  await expect.poll(order).toEqual(shuffledAllWorks);
   await page.getByRole("button", { name: "List view", exact: true }).click();
-  expect(await order()).toEqual(shuffled);
+  expect(await order()).toEqual(shuffledAllWorks);
   await page.getByRole("button", { name: "Pokémon", exact: true }).click();
   const pokemon = shuffled.filter((url) => works.find((work) => `/works/${work.slug}` === url)?.collection === "Pokémon");
   await expect.poll(order).toEqual(pokemon);
   await page.getByRole("button", { name: "Pet Portraits", exact: true }).click();
   await expect.poll(order).toEqual(["/works/boba-by-the-bay"]);
-  await page.getByRole("button", { name: "All works", exact: true }).click();
-  await expect.poll(order).toEqual(shuffled);
+  await expect(page.locator("#work-heading")).toHaveText("Selected works (1)");
+  await page.getByRole("button", { name: "Playful Objects", exact: true }).click();
+  const objects = shuffled.filter((url) => !eligible(url));
+  await expect.poll(order).toEqual(objects);
   await page.getByRole("button", { name: "Grid view", exact: true }).click();
-  expect(await order()).toEqual(shuffled);
+  expect(await order()).toEqual(objects);
+  await page.getByRole("button", { name: "List view", exact: true }).click();
+  expect(await order()).toEqual(objects);
+  await page.getByRole("button", { name: "All works", exact: true }).click();
+  await expect.poll(order).toEqual(shuffledAllWorks);
+  await page.getByRole("button", { name: "Grid view", exact: true }).click();
+  expect(await order()).toEqual(shuffledAllWorks);
   await page.goto("/?testRandom=0.999999");
-  await expect.poll(order).toEqual(urls);
+  await expect.poll(order).toEqual(urls.filter(eligible));
   await page.getByRole("button", { name: "Pokémon", exact: true }).click();
   await expect.poll(order).toEqual(works.filter((work) => work.collection === "Pokémon").map((work) => `/works/${work.slug}`));
   expect(errors).toEqual([]);
@@ -134,7 +147,7 @@ test("visitors can filter, change layout, open a print, and meet Xici", async ({
     if (request.url().endsWith(".glb")) models.push(request.url());
   });
   await page.goto("/");
-  await expect(page.locator(".work-card")).toHaveCount(works.length);
+  await expect(page.locator(".work-card")).toHaveCount(allWorks.length);
   await page
     .getByRole("button", { name: "Pokémon", exact: true })
     .click();
@@ -144,7 +157,7 @@ test("visitors can filter, change layout, open a print, and meet Xici", async ({
   await page.getByRole("button", { name: "List view" }).click();
   await expect(page.locator(".gallery-list")).toBeVisible();
   await page.getByRole("button", { name: "All works", exact: true }).click();
-  await expect(page.locator(".work-card")).toHaveCount(works.length);
+  await expect(page.locator(".work-card")).toHaveCount(allWorks.length);
   await page
     .getByRole("link", { name: "View Pikachu with Grey Felt Hat", exact: true })
     .click();

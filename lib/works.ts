@@ -1,3 +1,12 @@
+export type PrintView = {
+  src: string;
+  width: number;
+  height: number;
+  label: string;
+  caption: string;
+  alt: string;
+};
+
 export type Work = {
   kind?: "object";
   textureMode?: "embedded-photo";
@@ -14,6 +23,8 @@ export type Work = {
     width: number;
     height: number;
     caption?: string;
+    // Product-page static views only; never used by collection cards or 3D textures.
+    additionalViews?: PrintView[];
     // Prepared 4:5 source for gallery cards and next-work thumbnails only.
     gallery?: { src: string; width: number; height: number };
     // Display-only crop [x, y, width, height], in source pixels, at 4:5.
@@ -37,7 +48,17 @@ export const works: Work[] = [
       "Recreated layer by layer through 3D printing, the swirling blues and golden yellows take on a tactile dimension, bringing Van Gogh’s expressive brushstrokes to life.",
     ].join("\n\n"),
     image: "/images/pikachu-portrait.jpg",
-    photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
+    photo: {
+      width: 1752, height: 2336, crop: [240, 270, 1280, 1600],
+      additionalViews: [{
+        src: "/images/pikachu-portrait-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Pikachu with Grey Felt Hat, with colors from the photographed print",
+      }],
+    },
     alt: "Black-framed relief print of Pikachu in a grey hat against a textured blue background",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -52,7 +73,17 @@ export const works: Work[] = [
       "A sunlit straw hat, soft golden fur, and sweeping shades of blue come together in a textured 3D print that captures the warmth and quiet charm of the original illustration.",
     ].join("\n\n"),
     image: "/images/eevee-portrait.jpg",
-    photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
+    photo: {
+      width: 1752, height: 2336, crop: [240, 270, 1280, 1600],
+      additionalViews: [{
+        src: "/images/eevee-portrait-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Eevee with Straw Hat, with colors from the photographed print",
+      }],
+    },
     alt: "Black-framed relief print of Eevee wearing a straw hat against swirling blue strokes",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -67,7 +98,17 @@ export const works: Work[] = [
       "A playful reinterpretation of Edvard Munch’s iconic The Scream, this piece places Pikachu beneath a fiery orange sky, surrounded by swirling waters and dramatic lines. Recreated in layered 3D texture, it turns a masterpiece of existential angst into an adorably relatable moment of panic.",
     ].join("\n\n"),
     image: "/images/the-little-scream.jpg",
-    photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
+    photo: {
+      width: 1752, height: 2336, crop: [240, 270, 1280, 1600],
+      additionalViews: [{
+        src: "/images/the-little-scream-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Pikachu, The Scream, with colors from the photographed print",
+      }],
+    },
     alt: "Framed relief of a surprised Pikachu on a bridge beneath an orange sky, inspired by The Scream",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -83,7 +124,17 @@ export const works: Work[] = [
       "Probably.",
     ].join("\n\n"),
     image: "/images/a-little-kitchen-chaos.jpg",
-    photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
+    photo: {
+      width: 1752, height: 2336, crop: [240, 270, 1280, 1600],
+      additionalViews: [{
+        src: "/images/a-little-kitchen-chaos-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of I Think I Can Still Save This, with colors from the photographed print",
+      }],
+    },
     alt: "Framed relief illustration of chef Psyduck in a chaotic kitchen with Pikachu and Charmander",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -99,7 +150,17 @@ export const works: Work[] = [
       "Maybe five more minutes. Or fifty.",
     ].join("\n\n"),
     image: "/images/a-snow-day.jpg",
-    photo: { width: 1752, height: 2336, crop: [240, 270, 1280, 1600] },
+    photo: {
+      width: 1752, height: 2336, crop: [240, 270, 1280, 1600],
+      additionalViews: [{
+        src: "/images/a-snow-day-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Just Five More Minutes, with colors from the photographed print",
+      }],
+    },
     alt: "Framed relief illustration of Pokémon enjoying a snowy hot spring beside a warm dumpling stand",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -114,7 +175,17 @@ export const works: Work[] = [
       "At least the rubber duck is listening.",
     ].join("\n\n"),
     image: "/images/psyduck-office.jpg",
-    photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
+    photo: {
+      width: 955, height: 1280, crop: [125, 150, 704, 880],
+      additionalViews: [{
+        src: "/images/psyduck-office-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of But It Worked On My Machine…, with colors from the photographed print",
+      }],
+    },
     alt: "Black-framed relief of Psyduck and Slowpoke at computer desks in a late-night coding office",
     sizes: ["9.45 × 11.81″", "6.93 × 8.66″"],
     pricesUsd: { "9.45 × 11.81″": 40, "6.93 × 8.66″": 25 },
@@ -126,7 +197,17 @@ export const works: Work[] = [
     collection: "Pet Portraits",
     description: "A little gift I made for a friend, featuring Boba against the iconic Golden Gate Bridge. This piece turns a favorite memory into a one-of-a-kind keepsake.",
     image: "/images/boba-by-the-bay.jpg",
-    photo: { width: 955, height: 1280, crop: [125, 150, 704, 880] },
+    photo: {
+      width: 955, height: 1280, crop: [125, 150, 704, 880],
+      additionalViews: [{
+        src: "/images/boba-by-the-bay-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of Boba by the Bay, with colors from the photographed print",
+      }],
+    },
     alt: "Black-framed portrait of Boba wearing a blue harness, with the Golden Gate Bridge and yellow flowers behind him",
     sizes: ["5 × 7″"],
   },
@@ -141,6 +222,14 @@ export const works: Work[] = [
     ].join("\n\n"),
     image: "/images/ghost-bakery-3cf0681eb957.jpg",
     photo: {
+      additionalViews: [{
+        src: "/images/ghost-bakery-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of I Said Rise, Not Levitate, with colors from the photographed print",
+      }],
       width: 955,
       height: 1280,
       crop: [125, 150, 704, 880],
@@ -161,6 +250,14 @@ export const works: Work[] = [
     ].join("\n\n"),
     image: "/images/winter-window-original-71cd726d5aaf.jpg",
     photo: {
+      additionalViews: [{
+        src: "/images/winter-window-angle45.jpg",
+        width: 1200,
+        height: 1500,
+        label: "45° view",
+        caption: "45° rendered view from the 3D model, with colors from the photographed print.",
+        alt: "45° rendered view of We Can Go Out Later, with colors from the photographed print",
+      }],
       width: 955,
       height: 1280,
       crop: [125, 150, 704, 880],

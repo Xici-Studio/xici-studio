@@ -601,6 +601,32 @@ svg {
   color: var(--muted);
   margin-top: 1px;
 }
+.print-view-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px auto 0;
+}
+.print-view-selector button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.print-view-selector button[aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: #efeeea;
+}
+.print-view-selector button:hover {
+  border-color: var(--ink);
+}
+.print-view-selector button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 .media-caption {
   font-size: 12px;
   color: var(--muted);

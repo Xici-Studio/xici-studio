@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Work } from "@/lib/works";
 import { CubeIcon } from "./icons";
@@ -18,6 +19,28 @@ const ReliefViewer = dynamic(() => import("./relief-viewer"), {
 
 export function ArtworkMedia({ work }: { work: Work }) {
   const object = work.kind === "object";
+  const [selection, setSelection] = useState<{ slug: string; src: string | null }>({
+    slug: work.slug,
+    src: null,
+  });
+  // Reset synchronously on navigation so neither a previous render nor its caption flashes.
+  if (selection.slug !== work.slug) setSelection({ slug: work.slug, src: null });
+  const printViews = object ? undefined : work.photo.additionalViews;
+  const selectedPrintView = selection.slug === work.slug
+    ? printViews?.find((item) => item.src === selection.src)
+    : undefined;
+  // Keep this display-only work separate from the original photo used by the 3D viewer.
+  const displayWork: Work = selectedPrintView ? {
+    ...work,
+    image: selectedPrintView.src,
+    alt: selectedPrintView.alt,
+    photo: {
+      width: selectedPrintView.width,
+      height: selectedPrintView.height,
+      crop: [0, 0, selectedPrintView.width, selectedPrintView.height],
+      caption: selectedPrintView.caption,
+    },
+  } : work;
   const searchParams = useSearchParams();
   const view = searchParams.get("view") === "3d" ? "model" : "photo";
 
@@ -80,9 +103,10 @@ export function ArtworkMedia({ work }: { work: Work }) {
         aria-labelledby={view === "photo" ? "photo-tab" : "model-tab"}
       >
         {view === "photo" ? (
+          <>
           <div className="product-photo">
             <PrintPhoto
-              work={work}
+              work={displayWork}
               detail
               priority
               sizes="(max-width: 800px) 100vw, 60vw"
@@ -93,10 +117,32 @@ export function ArtworkMedia({ work }: { work: Work }) {
             >
               <CubeIcon />
               <span>
-                {object ? "Turn this object into 3D" : "View this print in 3D"}
+                {object ? "View this object in 3D" : "View this print in 3D"}
               </span>
             </button>
           </div>
+          {!!printViews?.length && (
+            <div className="print-view-selector" role="group" aria-label="Print views">
+              <button
+                type="button"
+                aria-pressed={!selectedPrintView}
+                onClick={() => setSelection({ slug: work.slug, src: null })}
+              >
+                Front view
+              </button>
+              {printViews.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  aria-pressed={selectedPrintView?.src === item.src}
+                  onClick={() => setSelection({ slug: work.slug, src: item.src })}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
+          </>
         ) : (
           <ReliefViewer
             slug={work.slug}
@@ -111,7 +157,7 @@ export function ArtworkMedia({ work }: { work: Work }) {
       </div>
       <p className="media-caption">
         {view === "photo"
-          ? work.photo.caption ?? "The finished print, photographed in its frame."
+          ? displayWork.photo.caption ?? "The finished print, photographed in its frame."
           : object ? "3D preview with embedded photographed lid colors." : "3D preview with colors from the photographed print."}
       </p>
     </section>

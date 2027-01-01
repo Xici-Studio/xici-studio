@@ -26,6 +26,7 @@ for (const object of objects) {
     test(`${object.slug} gallery uses a whole native 4:5 image at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto("/");
+      await page.getByRole("button", { name: "Playful Objects", exact: true }).click();
       const image = page.locator(`.work-image-link[href="/works/${object.slug}"] img`);
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute("width", String(object.width));

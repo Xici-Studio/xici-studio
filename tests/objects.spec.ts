@@ -114,9 +114,11 @@ test("desktop List view labels object and artwork media correctly", async ({ pag
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.getByRole("button", { name: "List view", exact: true }).click();
+  await page.getByRole("button", { name: "Playful Objects", exact: true }).click();
   const objectCard = page.locator(".work-card").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
   await expect(objectCard.locator(".work-medium")).toBeVisible();
   await expect(objectCard.locator(".work-medium")).toHaveText("3D-printed storage box");
+  await page.getByRole("button", { name: "All works", exact: true }).click();
   const artworkCard = page.locator(".work-card").filter({ has: page.getByRole("heading", { name: "Pikachu with Grey Felt Hat", exact: true }) });
   await expect(artworkCard.locator(".work-medium")).toBeVisible();
   await expect(artworkCard.locator(".work-medium")).toHaveText("3D-printed relief");
